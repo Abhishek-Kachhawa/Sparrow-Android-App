@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Sparrow</string>
+    <string name="default_notification_channel_id">sparrow_push_notifications</string>
+</resources>

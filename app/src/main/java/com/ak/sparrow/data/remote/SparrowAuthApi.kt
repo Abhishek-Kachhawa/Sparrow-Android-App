@@ -24,7 +24,7 @@ data class VerifyOtpResponse(
 class ApiException(message: String, val statusCode: Int = 500) : Exception(message)
 
 object SparrowAuthApi {
-    private const val BASE_URL = "http://10.128.12.42:5000/api/v1"
+    private const val BASE_URL = "https://sparrow-backend-1-yc78.onrender.com/api/v1"
 
     suspend fun sendOtp(email: String): SendOtpResponse = withContext(Dispatchers.IO) {
         val body = JSONObject().apply {
@@ -177,8 +177,8 @@ object SparrowAuthApi {
         val url = URL("$BASE_URL$path")
         val conn = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = method
-            connectTimeout = 15_000
-            readTimeout = 20_000
+            connectTimeout = 30_000
+            readTimeout = 30_000
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("Accept", "application/json")
             if (!token.isNullOrBlank()) {
